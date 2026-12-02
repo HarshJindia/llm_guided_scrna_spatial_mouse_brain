@@ -1,4 +1,10 @@
-# LLM Guided scRNA seq and Spatial Transcriptomics Analysis of Mouse Brain
+# Single-cell and spatial transcriptomics with LLM-assisted annotation review
+
+**Python · Scanpy · Squidpy · Gemini**
+
+[Open the analysis notebook](llm_guided_scrna_spatial_mouse_brain.ipynb) · [Browse figures and tables](outputs/)
+
+This public-data project combines computational cell annotation with an explicit biological review step. The LLM provides suggestions, while the expression matrix and documented marker evidence remain the basis for interpretation.
 
 ## Project overview
 
@@ -196,7 +202,7 @@ This produced more biologically plausible broad cell type assignments.
 
 A key corrected result was:
 
-- **Cluster 10**, initially mislabeled as Oligodendrocyte, was reassigned as **Pericyte_VSMC**, which Gemini strongly supported based on its contractile vascular marker profile.
+- **Cluster 10**, initially mislabeled as Oligodendrocyte, was reassigned as **Pericyte_VSMC**, which was supported by its contractile vascular marker profile.
 
 This step is intentionally preserved in the notebook because it reflects the real development and debugging process.
 
@@ -308,3 +314,8 @@ llm_guided_scrna_spatial_mouse_brain.ipynb
 README.md
 .env.example
 .gitignore
+```
+
+## Running the notebook
+
+Install the Python dependencies with `pip install -r requirements.txt`, arrange the local public datasets as described above, and open the notebook. The optional Gemini integration requires a locally configured API key; do not commit credentials. The signature assigned to a spatial spot represents the highest-scoring broad marker set, not a validated single-cell identity or estimated cell-type proportion.
